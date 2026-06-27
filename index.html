@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ Monthsary Challenge ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe0e6 0%, #fff5f7 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ========== FLOATING HEARTS DECORATION ========== */
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-30px) translateX(10px);
+                opacity: 0.3;
+            }
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            animation: slideIn 0.5s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== WELCOME SCREEN ========== */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .welcome-screen h1 {
+            color: #ff1493;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .welcome-screen .message {
+            color: #d63384;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .welcome-screen .rules {
+            background: #ffe0e6;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid #ff1493;
+        }
+
+        .welcome-screen .rules p {
+            color: #d63384;
+            margin: 10px 0;
+            font-size: 1.05rem;
+        }
+
+        /* ========== PROGRESS BAR ========== */
+        .progress-container {
+            margin-bottom: 25px;
+        }
+
+        .progress-text {
+            color: #d63384;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff1493, #ff69b4);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* ========== QUIZ SCREEN ========== */
+        .quiz-screen h2 {
+            color: #ff1493;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-image {
+            width: 100%;
+            max-height: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid #ffe0e6;
+        }
+
+        .question-text {
+            color: #d63384;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .hint-text {
+            color: #ff69b4;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-style: italic;
+            background: #fff5f7;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 3px solid #ff69b4;
+        }
+
+        /* ========== ANSWER OPTIONS ========== */
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .answer-input {
+            padding: 15px;
+            border: 2px solid #ffe0e6;
+            border-radius: 10px;
+            font-size: 1rem;
+            color: #d63384;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #ff1493;
+            box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+        }
+
+        .answer-btn {
+            padding: 15px 20px;
+            border: 2px solid #ffe0e6;
+            border-radius: 10px;
+            background: white;
+            color: #d63384;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .answer-btn:hover {
+            background: #ffe0e6;
+            border-color: #ff1493;
+            transform: translateY(-2px);
+        }
+
+        .answer-btn.selected {
+            background: #ff1493;
+            color: white;
+            border-color: #ff1493;
+        }
+
+        .answer-btn.correct {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .answer-btn.incorrect {
+            background: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        /* ========== RESULT SCREEN ========== */
+        .result-screen {
+            text-align: center;
+        }
+
+        .result-screen h2 {
+            color: #ff1493;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 3.5rem;
+            color: #ff1493;
+            margin: 30px 0;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .reward-message {
+            background: linear-gradient(135deg, #ffe0e6, #fff5f7);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border: 2px solid #ff1493;
+        }
+
+        .reward-message p {
+            color: #d63384;
+            font-size: 1.2rem;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .reward-emoji {
+            font-size: 3rem;
+            margin: 15px 0;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px auto;
+            display: block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #ff1493;
+            border: 2px solid #ff1493;
+        }
+
+        .btn-secondary:hover {
+            background: #ffe0e6;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== BONUS SCREEN ========== */
+        .bonus-screen {
+            text-align: center;
+        }
+
+        .bonus-screen h2 {
+            color: #ff1493;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .bonus-question {
+            color: #d63384;
+            font-size: 1.4rem;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .bonus-answer {
+            font-size: 1.2rem;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                border-radius: 15px;
+            }
+
+            .welcome-screen h1 {
+                font-size: 1.8rem;
+            }
+
+            .welcome-screen .message {
+                font-size: 1rem;
+            }
+
+            .welcome-screen .rules p {
+                font-size: 0.95rem;
+            }
+
+            .quiz-screen h2 {
+                font-size: 1.4rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .score-display {
+                font-size: 2.5rem;
+            }
+
+            .result-screen h2 {
+                font-size: 1.5rem;
+            }
+
+            .reward-message p {
+                font-size: 1rem;
+            }
+        }
+
+        /* ========== MUSIC CONTROL ========== */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 20;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .music-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <!-- FLOATING HEARTS BACKGROUND -->
+    <div id="heartsContainer"></div>
+
+    <!-- MUSIC CONTROL -->
+    <div class="music-control">
+        <button class="music-btn" id="musicBtn" title="Toggle Music">🎵</button>
+        <audio id="bgMusic" loop>
+            <!-- REPLACE WITH YOUR MUSIC FILE PATH -->
+            <source src="music/musicyour-song.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- ========== WELCOME SCREEN ========== -->
+        <div class="screen active" id="welcomeScreen">
+            <h1>❤️ RECAP CHALLENGE ❤️</h1>
+            <div class="message">
+                <p>Hi love!</p>
+                <p>Let's see if you still remember our memories. Goodluck, kapag na zero ka maghanap kana ng bagong boyfriend HAHAHAHAHA</p>
+            </div>
+            <div class="rules">
+                <p>❤️ Answer 5/10 = Get a kiss </p>
+                <p>🍫 Answer 7/10 = Get sweets tsokoleyt lng HAHAHA </p>
+                <p>💵 Answer 10/10 = Win $10 💵 Paldo talaga teh</p>
+                <p style="margin-top: 15px; font-weight: bold;">Goodluck! HAHAHAHAHA</p>
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">Start Challenge</button>
+        </div>
+
+        <!-- ========== QUIZ SCREEN ========== -->
+        <div class="screen" id="quizScreen">
+            <div class="progress-container">
+                <div class="progress-text">
+                    <span>Question <span id="currentQuestion">1</span> / 10</span>
+                    <span id="scoreProgress">0 Correct</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <h2 id="questionTitle">Question 1</h2>
+            <img id="questionImage" class="question-image" src="placeholder-image.jpg" alt="Clue Image" style="display: none;">
+            <div class="question-text" id="questionText">First kiss?</div>
+            <div class="hint-text" id="hintText" style="display: none;"></div>
+            <div class="answer-options" id="answerOptions"></div>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display: none;">Next Question</button>
+        </div>
+
+        <!-- ========== RESULT SCREEN ========== -->
+        <div class="screen" id="resultScreen">
+            <div class="result-screen">
+                <h2>Your Score</h2>
+                <div class="score-display"><span id="finalScore">0</span>/10</div>
+                <div class="reward-message">
+                    <div id="rewardText"></div>
+                </div>
+                <button class="btn btn-primary" onclick="resetChallenge()">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== QUIZ DATA ========== 
+        // EASILY CUSTOMIZABLE - Replace questions, answers, and image paths here
+        const quizData = [
+            {
+                id: 1,
+                question: "First kiss?",
+                type: "text",
+                answer: "June 3",
+                image: "image/image-1.jpg",
+                hint: "Month and Date HAHAHAHAHAHA sige man"
+            },
+            {
+                id: 2,
+                question: "Who said \"I love you\" first?",
+                type: "text",
+                answer: "Kimberly",
+                image: null,
+                hint: "Name ah basic na to"
+            },
+            {
+                id: 3,
+                question: "First pic together?",
+                type: "text",
+                answer: "RHU",
+                image: null,
+                hint: "Placeee kasla bunos"
+            },
+            {
+                id: 4,
+                question: "Thing why I fall in love with you?",
+                type: "multiple",
+                answer: "Soft spoken",
+                image: null,
+                hint: "Nabighani talaga akes here",
+                options: [
+                    "Soft spoken",
+                    "Cute Smile",
+                    "Funny",
+                    "Caring"
+                ]
+            },
+            {
+                id: 5,
+                question: "A thing of you that I really loved?",
+                type: "multiple",
+                answer: "Eyes",
+                image: null,
+                hint: "Fave pero mas fave ko kili kili mo HAHAHAHAHAHA",
+                options: [
+                    "Eyes",
+                    "Hair",
+                    "Voice",
+                    "Smile"
+                ]
+            },
+            {
+                id: 6,
+                question: "First set up date?",
+                type: "multiple",
+                answer: "November",
+                image: "image/image-2.jpg",
+                hint: "Wala HAHAHAHAHA alalahanin mo yan",
+                options: [
+                    "September",
+                    "October",
+                    "November",
+                    "December"
+                ]
+            },
+            {
+                id: 7,
+                question: "First thing I gave to you?",
+                type: "multiple",
+                answer: "Bracelet",
+                image: null,
+                hint: "black to eh",
+                options: [
+                    "Necklace",
+                    "Bracelet",
+                    "Sweets",
+                    "Handkerchief"
+                ]
+            },
+            {
+                id: 8,
+                question: "My favourite word?",
+                type: "text",
+                answer: "kiss nak man",
+                image: null,
+                hint: "Sa gabi lng daw available to"
+            },
+            {
+                id: 9,
+                question: "Ikikiss mo ba ako mamaya?",
+                type: "multiple",
+                answer: "YES",
+                image: null,
+                hint: "anong hint obligado mo yan HAHAHAHAHAHA",
+                options: [
+                    "YES"
+                ]
+            },
+            {
+                id: 10,
+                question: "Love nak?",
+                type: "multiple",
+                answer: "YES",
+                image: null,
+                hint: "Sabihin mo sabahin mo",
+                options: [
+                    "YES"
+                ]
+            }
+        ];
+
+        // ========== GLOBAL VARIABLES ==========
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedAnswer = null;
+        let answered = false;
+
+        // ========== INITIALIZE ON PAGE LOAD ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingHearts();
+            setupMusicControl();
+        });
+
+        // ========== CREATE FLOATING HEARTS ==========
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 20;
+            const hearts = ['❤️', '💕', '💖', '💗'];
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (5 + Math.random() * 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // ========== MUSIC CONTROL ==========
+        function setupMusicControl() {
+            const musicBtn = document.getElementById('musicBtn');
+            const bgMusic = document.getElementById('bgMusic');
+            let isPlaying = false;
+
+            musicBtn.addEventListener('click', function() {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    musicBtn.textContent = '🔇';
+                    isPlaying = false;
+                } else {
+                    bgMusic.play();
+                    musicBtn.textContent = '🎵';
+                    isPlaying = true;
+                }
+            });
+        }
+
+        // ========== START QUIZ ==========
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            answered = false;
+            showScreen('quizScreen');
+            loadQuestion();
+        }
+
+        // ========== LOAD QUESTION ==========
+        function loadQuestion() {
+            const question = quizData[currentQuestionIndex];
+            answered = false;
+            selectedAnswer = null;
+
+            // Update progress
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('progressFill').style.width = ((currentQuestionIndex / 10) * 100) + '%';
+            document.getElementById('scoreProgress').textContent = score + ' Correct';
+
+            // Update question title and text
+            document.getElementById('questionTitle').textContent = `Question ${currentQuestionIndex + 1}`;
+            document.getElementById('questionText').textContent = question.question;
+
+            // Handle hint
+            const hintElement = document.getElementById('hintText');
+            if (question.hint) {
+                hintElement.textContent = `💡 Clue: ${question.hint}`;
+                hintElement.style.display = 'block';
+            } else {
+                hintElement.style.display = 'none';
+            }
+
+            // Handle image
+            const imgElement = document.getElementById('questionImage');
+            if (question.image) {
+                imgElement.src = question.image;
+                imgElement.style.display = 'block';
+            } else {
+                imgElement.style.display = 'none';
+            }
+
+            // Hide next button initially
+            document.getElementById('nextBtn').style.display = 'none';
+
+            // Generate answer options
+            const answersContainer = document.getElementById('answerOptions');
+            answersContainer.innerHTML = '';
+
+            if (question.type === 'text') {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'answer-input';
+                input.placeholder = 'Type your answer here...';
+                input.id = 'textAnswer';
+                input.onkeypress = function(e) {
+                    if (e.key === 'Enter') {
+                        submitAnswer();
+                    }
+                };
+                answersContainer.appendChild(input);
+
+                const submitBtn = document.createElement('button');
+                submitBtn.className = 'btn btn-primary';
+                submitBtn.textContent = 'Submit Answer';
+                submitBtn.onclick = submitAnswer;
+                answersContainer.appendChild(submitBtn);
+            } else if (question.type === 'multiple') {
+                question.options.forEach(option => {
+                    const btn = document.createElement('button');
+                    btn.className = 'answer-btn';
+                    btn.textContent = option;
+                    btn.onclick = function() {
+                        selectAnswer(option, btn);
+                    };
+                    answersContainer.appendChild(btn);
+                });
+            }
+        }
+
+        // ========== SELECT ANSWER (FOR MULTIPLE CHOICE) ==========
+        function selectAnswer(answer, buttonElement) {
+            if (answered) return;
+
+            // Remove previous selection
+            document.querySelectorAll('.answer-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            selectedAnswer = answer;
+            buttonElement.classList.add('selected');
+
+            // Auto-check answer after selection
+            setTimeout(() => {
+                checkAnswer(answer);
+            }, 300);
+        }
+
+        // ========== SUBMIT ANSWER (FOR TEXT INPUT) ==========
+        function submitAnswer() {
+            if (answered) return;
+
+            const input = document.getElementById('textAnswer');
+            selectedAnswer = input.value.trim();
+
+            if (selectedAnswer === '') {
+                alert('Please type an answer!');
+                return;
+            }
+
+            checkAnswer(selectedAnswer);
+        }
+
+        // ========== CHECK ANSWER ==========
+        function checkAnswer(userAnswer) {
+            if (answered) return;
+            answered = true;
+
+            const question = quizData[currentQuestionIndex];
+            // Case-insensitive comparison and trim spaces
+            const isCorrect = userAnswer.toLowerCase().trim() === question.answer.toLowerCase().trim();
+
+            if (isCorrect) {
+                score++;
+                if (document.getElementById('textAnswer')) {
+                    document.getElementById('textAnswer').style.borderColor = '#28a745';
+                    document.getElementById('textAnswer').style.background = '#d4edda';
+                }
+                document.querySelectorAll('.answer-btn').forEach(btn => {
+                    if (btn.textContent === userAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            } else {
+                if (document.getElementById('textAnswer')) {
+                    document.getElementById('textAnswer').style.borderColor = '#dc3545';
+                    document.getElementById('textAnswer').style.background = '#f8d7da';
+                }
+                document.querySelectorAll('.answer-btn').forEach(btn => {
+                    if (btn.textContent === userAnswer) {
+                        btn.classList.add('incorrect');
+                    } else if (btn.textContent === question.answer) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            // Update score display
+            document.getElementById('scoreProgress').textContent = score + ' Correct';
+
+            // Show next button
+            document.getElementById('nextBtn').style.display = 'block';
+        }
+
+        // ========== NEXT QUESTION ==========
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                // All questions done, show results
+                showResults();
+            }
+        }
+
+        // ========== SHOW RESULTS ==========
+        function showResults() {
+            showScreen('resultScreen');
+            const finalScore = score;
+            document.getElementById('finalScore').textContent = finalScore;
+
+            let rewardText = '';
+            if (finalScore >= 10) {
+                rewardText = '<p style="color: #ff1493; font-size: 1.3rem;">🎉 PERFECT SCORE! 🎉</p><div class="reward-emoji">💵</div><p>You won $10! 💵</p>';
+            } else if (finalScore >= 7) {
+                rewardText = '<div class="reward-emoji">🍫</div><p>You won sweets! 🍫</p>';
+            } else if (finalScore >= 5) {
+                rewardText = '<div class="reward-emoji">😘</div><p>You get a kiss! 😘</p>';
+            } else {
+                rewardText = '<p>Good try! Maybe next time! 💕</p>';
+            }
+
+            document.getElementById('rewardText').innerHTML = rewardText;
+        }
+
+        // ========== RESET CHALLENGE ==========
+        function resetChallenge() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedAnswer = null;
+            answered = false;
+            showScreen('welcomeScreen');
+        }
+
+        // ========== SHOW SCREEN ==========
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
